@@ -1,12 +1,9 @@
-// movement.js — target-point computation (server-authoritative) + direction arrow
-// Computes where the player is moving towards based on aim + input.
-// Uses S.setDirectionArrow / S.clearDirectionArrow (real API).
+// movement.js — input-direction move target computation + direction arrow API
+// Computes a lookahead point ahead of the player in the WASD/gamepad input direction.
+// Direction arrow is set/cleared via S.setDirectionArrow / S.clearDirectionArrow (real API).
 
-import { getPredictedTarget, getAimTarget } from "./aiming.js";
-
-// direction arrow state
-let directionArrowActive = false;
-let directionArrowTarget = null; // { x, y }
+// movement.js: direction arrow API via S.setDirectionArrow / S.clearDirectionArrow.
+// Direction arrow is managed entirely in input.js tickInput (set when moving, clear when not).
 
 // ---- compute move target (where player wants to go) ----
 export function computeMoveTarget(entityId, eyeX, eyeY, lookAngle, inputX, inputY, isMoving) {
@@ -20,40 +17,21 @@ export function computeMoveTarget(entityId, eyeX, eyeY, lookAngle, inputX, input
     return { x: eyeX + nx * range, y: eyeY + ny * range * 0.5 };
   }
 
-  // If player is aiming, use aim target
-  const aim = getAimTarget();
-  if (aim && (aim.x !== 0 || aim.y !== 0)) {
-    return aim;
-  }
-
-  // Default: no move target
+  // No move target when player is not pressing movement keys.
+  // In Bloxd.io, WASD movement and mouse aim are independent; the move target
+  // is derived solely from input direction, not from where the player aims.
   return null;
 }
 
 // ---- set direction arrow (Bloxd.io API) ----
 export function setDirectionArrow(entityId, x, y) {
-  directionArrowActive = true;
-  directionArrowTarget = { x, y };
   if (typeof S !== "undefined" && S.setDirectionArrow) {
     S.setDirectionArrow(entityId, x, y);
   }
 }
 
 export function clearDirectionArrow(entityId) {
-  directionArrowActive = false;
-  directionArrowTarget = null;
   if (typeof S !== "undefined" && S.clearDirectionArrow) {
     S.clearDirectionArrow(entityId);
   }
-}
-
-// ---- reads ----
-export function isDirectionArrowActive() { return directionArrowActive; }
-export function getDirectionArrowTarget() { return directionArrowTarget; }
-
-// ---- tick (no-op; arrow is set/cleared by tickInput) ----
-export function tickMovement(entityId, eyeX, eyeY, dt) {
-  // direction arrow is managed entirely in tickInput:
-  //   set when moving, clear when not.
-  // This tick is a no-op placeholder for future movement-driven updates.
 }

@@ -11,7 +11,7 @@ const RevolverState = Object.freeze({
   RELOADING: "RELOADING",
 });
 
-const KnifeState = Objectfreeze({
+const KnifeState = Object.freeze({
   IDLE: "IDLE",
   AIMING: "AIMING",
   THROWING: "THROWING",

@@ -9,7 +9,7 @@ import { init as initConnection } from "./connection.js";
 import { detectPlatform, clearButtons, clearSticks } from "./platforms.js";
 import { resetAim } from "./aiming.js";
 import { initWeaponState, setCurrentWeapon, getCurrentWeapon, tickWeapons } from "./combat.js";
-import { setDirectionArrow, clearDirectionArrow, tickMovement } from "./movement.js";
+import { setDirectionArrow, clearDirectionArrow } from "./movement.js";
 import { tickInput, resetInput, getMovementInput, getPlatform as getInputPlatform } from "./input.js";
 import { tickRender, clearRender, setupChatHook, placeBlock, removeBlock, placeEntity, setScore, getScore, broadcastEvent, broadcastMuzzleFlash, broadcastTracer, broadcastImpact, broadcastKnifeTrail, broadcastEliminationEffect, isCameraInFrame } from "./render.js";
 import { recordPing, getPing, getAvgPing, queueSnapshot, getSnapshots, clearSnapshots, startSpectating, stopSpectating, isSpectating, getSpectateTarget, ctsHandoff } from "./network.js";
@@ -68,7 +68,6 @@ export function tick(entityId, dt) {
       }
     }
     tickInput(entityId, eyeX, eyeY, lookAngle, dt);
-    tickMovement(entityId, eyeX, eyeY, dt);
     tickWeapons(entityId, dt);
   }
 

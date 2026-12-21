@@ -2,9 +2,9 @@
 // Central input handler: captures mouse/gamepad/keyboard, dispatches to subsystems.
 
 import { detectPlatform, toCanonical, press, release, isPressed, isJustPressed, getRepeat, setStick, getStick, clearButtons, clearSticks, Button } from "./platforms.js";
-import { setRawAim, computeAimTarget, getAimTarget, getPredictedTarget, applySensitivity, resetAim } from "./aiming.js";
+import { setRawAim, computeAimTarget, resetAim } from "./aiming.js";
 import { tickWeapons, startAim, stopAim, startShoot, startThrow, startStab, setCurrentWeapon, getCurrentWeapon, initWeaponState } from "./combat.js";
-import { computeMoveTarget, setDirectionArrow, clearDirectionArrow, tickMovement } from "./movement.js";
+import { setDirectionArrow, clearDirectionArrow } from "./movement.js";
 
 // ---- input state ----
 const input = {
@@ -182,25 +182,26 @@ export function tickInput(entityId, eyeX, eyeY, lookAngle, dt) {
   // compute aim target
   computeAimTarget(eyeX, eyeY, lookAngle, aimInput.dx, aimInput.dy);
 
-  // compute move target
+  // compute move target and direction arrow from input direction
   const moveInput = getMovementInput();
-  const moveTarget = computeMoveTarget(entityId, eyeX, eyeY, lookAngle, moveInput.x, moveInput.y, moveInput.isMoving);
-  if (moveTarget) {
-    setDirectionArrow(entityId, moveTarget.x, moveTarget.y);
+  if (moveInput.isMoving) {
+    // normalize input direction and place arrow ahead of player
+    const len = Math.sqrt(moveInput.x * moveInput.x + moveInput.y * moveInput.y);
+    if (len > 0) {
+      const nx = moveInput.x / len;
+      const ny = moveInput.y / len;
+      // arrow target is a short distance ahead of the player in input direction
+      const range = 3;
+      setDirectionArrow(entityId, eyeX + nx * range, eyeY + ny * range * 0.5);
+    } else {
+      clearDirectionArrow(entityId);
+    }
   } else {
     clearDirectionArrow(entityId);
   }
 
   // tick weapons
   tickWeapons(entityId, dt);
-
-  // tick movement (update direction arrow)
-  tickMovement(entityId, eyeX, eyeY, dt);
-
-  // clear direction arrow when player is not moving
-  if (!moveInput.isMoving) {
-    clearDirectionArrow(entityId);
-  }
 
   // clear deltas for next frame
   input.mouseDeltaX = 0;
