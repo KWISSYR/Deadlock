@@ -51,18 +51,9 @@ export function clearDirectionArrow(entityId) {
 export function isDirectionArrowActive() { return directionArrowActive; }
 export function getDirectionArrowTarget() { return directionArrowTarget; }
 
-// ---- tick (update direction arrow to follow aim) ----
+// ---- tick (no-op; arrow is set/cleared by tickInput) ----
 export function tickMovement(entityId, eyeX, eyeY, dt) {
-  if (directionArrowActive && directionArrowTarget) {
-    // update arrow to follow aim target (smooth follow)
-    const aim = getAimTarget();
-    if (aim) {
-      directionArrowTarget.x += (aim.x - directionArrowTarget.x) * 0.1;
-      directionArrowTarget.y += (aim.y - directionArrowTarget.y) * 0.1;
-      // update the arrow in the world
-      if (typeof S !== "undefined" && S.setDirectionArrow) {
-        S.setDirectionArrow(entityId, directionArrowTarget.x, directionArrowTarget.y);
-      }
-    }
-  }
+  // direction arrow is managed entirely in tickInput:
+  //   set when moving, clear when not.
+  // This tick is a no-op placeholder for future movement-driven updates.
 }

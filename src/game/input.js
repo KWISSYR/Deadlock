@@ -197,6 +197,11 @@ export function tickInput(entityId, eyeX, eyeY, lookAngle, dt) {
   // tick movement (update direction arrow)
   tickMovement(entityId, eyeX, eyeY, dt);
 
+  // clear direction arrow when player is not moving
+  if (!moveInput.isMoving) {
+    clearDirectionArrow(entityId);
+  }
+
   // clear deltas for next frame
   input.mouseDeltaX = 0;
   input.mouseDeltaY = 0;
