@@ -2,3 +2,10 @@ DEADLOCK v1.0.0
 Guns vs Blades — Bloxd.io World Code
 World owner: kwissyr
 Date: 2026-12-21
+
+Post-release fixes (2026-12-21):
+- Fixed import/export naming conflicts in combat.js, index.js, main.js, render.js
+- Fixed unquoted special-character keys in propsFont.js BLOCK_FONT table
+- Fixed non-ASCII em dash in index.js header comment
+- Removed phantom setEffect/setFullBody imports from index.js (not in cosmetics.js)
+- Fixed recursive self-calls in main.js and render.js wrapper functions
