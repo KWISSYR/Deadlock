@@ -12,7 +12,7 @@ import { initWeaponState, setCurrentWeapon, getCurrentWeapon, tickWeapons } from
 import { setDirectionArrow, clearDirectionArrow } from "./movement.js";
 import { tickInput, resetInput, getMovementInput, getPlatform as getInputPlatform } from "./input.js";
 import { tickRender, clearRender, setupChatHook, placeBlock, removeBlock, placeEntity, setScore, getScore, broadcastEvent, broadcastMuzzleFlash, broadcastTracer, broadcastImpact, broadcastKnifeTrail, broadcastEliminationEffect, isCameraInFrame } from "./render.js";
-import { recordPing, getPing, getAvgPing, queueSnapshot, getSnapshots, clearSnapshots, startSpectating, stopSpectating, isSpectating, getSpectateTarget, ctsHandoff } from "./network.js";
+import { recordPing, networkGetPing, networkGetAvgPing, queueSnapshot, getSnapshots, clearSnapshots, networkStartSpectating, networkStopSpectating, networkIsSpectating, networkGetSpectateTarget, ctsHandoff } from "./network.js";
 import { init as initIndex } from "./index.js";
 import { setFountainActive, setFountainPositions } from "./scheduler.js";
 
@@ -90,9 +90,9 @@ export function destroy() {
 }
 
 // ---- utility reads ----
-export function getPing() { return getPing(); }
-export function getAvgPing() { return getAvgPing(); }
+export function getPing() { return networkGetPing(); }
+export function getAvgPing() { return networkGetAvgPing(); }
 export function isOnline() { return typeof S !== "undefined" && S.isOnline ? S.isOnline() : false; }
 export function getPlatform() { return detectPlatform(); }
-export function isSpectating() { return isSpectating(); }
-export function getSpectateTarget() { return getSpectateTarget(); }
+export function isSpectating() { return networkIsSpectating(); }
+export function getSpectateTarget() { return networkGetSpectateTarget(); }

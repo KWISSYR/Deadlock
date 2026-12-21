@@ -1,0 +1,142 @@
+DEADLOCK — Guns vs Blades
+Bloxd.io World Code v1.0.0
+World owner: kwissyr
+
+STEP-BY-STEP INSTALL
+===================
+
+0. Requirements
+   - A Bloxd.io world you own (edit-code permission enabled)
+   - The files in 01-GAME/ from this ZIP, pasted into your world's code editor
+
+1. Open your Bloxd.io world.
+
+2. Press F8 to open the World Code editor.
+
+3. Create the flat files listed in 01-GAME/ (see FILE LIST below).
+   Each file must have the exact name shown. Do NOT rename them.
+
+4. Paste each file's source code into the corresponding file in the editor.
+   Use the COPY button in the DEADLOCK Installer Portal to copy each file.
+
+5. Keep index.js as the entry point. It is the ONLY file that assigns
+   callbacks (onPlayerJoin, onPlayerLeave, etc.). All other files only
+   export functions.
+
+6. Save all files and read the Console for errors. Fix any errors before
+   proceeding. No errors = ready to build.
+
+7. Set the owner identity:
+   - If your Bloxd.io account is kwissyr and api.ownerDbId matches, nothing
+     more is needed. The owner tag appears automatically.
+   - If api.ownerDbId does not match, see OWNER-SETUP.md for how to set
+     OWNER.dbIdOverride in config.js.
+
+8. Build the lobby:
+   /buildLobby
+   (or !buildLobby if the command system supports it)
+
+9. Build the three maps:
+   /buildSunset
+   /buildNeon
+   /buildFrost
+
+10. Check build status:
+    /buildStatus
+    Repeat until all structures show 100% complete.
+
+11. Test the pads alone:
+    /testQueue
+    /soloTest sunset 1v1
+
+12. Test weapons on each map:
+    /testGun
+    /testKnife
+
+13. Test each team size with friends:
+    Step on the 1v1, 2v2, 3v3, 4v4 pads and verify matches start correctly.
+
+14. Enable queues for public play:
+    /enableQueues
+
+FILE LIST (01-GAME/)
+====================
+Create these files in your Bloxd.io world code editor. All are flat .js files.
+
+index.js              — entry point, assigns all callbacks
+state.js              — single mutable state object S
+config.js             — CONFIG, OWNER, COORDS, PALETTE, MAP_META
+utils.js              — math helpers (37 exports)
+geometry.js           — builders: rotatePoint, mirrorPoint, fillBox, hollowBox,
+                        wall, floor, circle, ring, cylinder, octagon, arch,
+                        staircase, pillar, line, mirrorStructure, rotateStructure
+architecture.js       — building primitives: window, doorway, roof, balcony,
+                        villa, shopFront, marketStall, skyscraper, industrialPipe,
+                        reactor, facade, railing, pergola
+props.js              — nature props: tree, pineTree, ornamentalTree, planter,
+                        hedge, flowerBed, rockFormation
+props2.js             — furniture/vehicles: bench, streetLamp, table, chair,
+                        umbrella, container, truck, bus, forklift, computerDesk,
+                        vendingMachine
+propsFont.js          — 5x7 block font (BLOCK_FONT data table)
+landscape.js          — terrain/islands/water/cliffs/paths/snow/pines
+generator.js          — incremental build scheduler + makeGeneratorBuilder +
+                        onChunkLoadedHandler
+lobby.js              — Skyline lobby builder (8 pads, fountain, spawn, shop,
+                        leaderboard, decorations)
+sunset.js             — buildSunset + SUNSET_META (MEDITERRANEAN, 5 zones)
+sunsetProps.js        — sailBoat, fireBarrel, hangingSignPost, marketAwning
+neon.js               — buildNeon + NEON_META (DARK CITY, 5 zones, 16 skyscrapers)
+neonProps.js          — taxiCab, arcadeMachine, subwayTrain, trafficLight, neonSign
+frost.js              — buildFrost + FROST_META (SNOWY INDUSTRIAL, 5 zones)
+frostProps.js         — deliveryTruck, snowplow, commsTower, industrialPipeCluster,
+                        cargoPallet
+arenas.js             — clickable venue tiles + lifetime stats registry
+queues.js             — 8 clickable queue pads + state machine
+voting.js             — 10-second map vote
+matches.js            — match state machine + formFromQueue
+rounds.js             — round flow + sudden death shrink zone
+players.js            — player handlers (exported functions)
+collision.js          — AABB + ray-AABB + segment-AABB + cone hit helpers
+revolver.js           — hitscan revolver: raycast vs players, instant damage,
+                        hitmarker + crosshair text
+knife.js              — melee stab cone + throw projectile
+projectiles.js        — knife projectile lifecycle
+eliminations.js       — idempotent eliminate(), killfeed, reward scoring
+hud.js                — per-player HUD text + indicators
+particles.js          — visual effects (playParticleEffect / spawnParticle)
+sounds.js             — sound playback + SOUNDS registry (verified IDs)
+progression.js        — XP/level system
+storage.js            — persistent per-player storage (playerDbValue)
+cosmetics.js          — cosmetic system (skins, tracers, trails, effects, titles)
+owner.js              — map ownership
+admin.js              — admin flag detection + operations
+adminBuild.js         — admin block placement
+adminMatch.js         — admin match control
+commands.js           — slash commands (/kick, /ban, etc.) — exported handlers
+scheduler.js          — background task scheduler
+aiming.js             — raw aim data, smoothing, prediction, sensitivity, recoil
+connection.js         — S.connect() wrapper + offline/online transition events
+platforms.js          — gamepad button sets (Xbox/PlayStation/Switch) + helpers
+input.js              — mouse/gamepad/keyboard dispatch → aiming/combat/movement
+render.js             — block/entity placement, Score, event/particle broadcast
+movement.js           — input-direction move target + direction arrow API
+combat.js             — weapon state machine (revolver/knife IDLE/AIMING/etc.)
+network.js            — latency measurement, snapshot queuing, replay viewer,
+                        spectate-CTS handoff
+main.js               — top-level init tying all subsystems; game loop tick + destroy
+native.js             — test-only mock S API for unit testing
+
+IMPORTANT NOTES
+==============
+- Nothing in this package has been tested inside Bloxd.io by the author.
+  Static validation, dependency validation, doc-name verification, and a
+  Node simulation have been run. See VALIDATION-REPORT.md for numbers.
+- The first things to check live: owner tag appears for kwissyr, pads
+  detect players correctly, matches form from queues, revolver hits enemies
+  and not walls/teammates, knife stabs and throws work, round timer counts
+  down, sudden death shrink zone activates, eliminations route to spectator.
+- If the Bloxd.io editor rejects local imports, use the esbuild bundle
+  (index.bundled.js) described in INSTALL.md.
+
+DEADLOCK v1.0.0 — kwissyr

@@ -1,8 +1,8 @@
 // combat.js — weapon state machine: revolver (idle/aiming/shooting/reloading) + knife (idle/aiming/throwing)
 // Builds on revolver.js + knife.js. Driven by input.js.
 
-import { isHolder as isRevolverHolder, equip as equipRevolver, unequip as unequipRevolver, fire as fireRevolver, tick as tickRevolver, isInReload, getAmmo, getMeta as getRevolverMeta, getState as getRevolverState } from "./revolver.js";
-import { isHolder as isKnifeHolder, equip as equipKnife, unequip as unequipKnife, stab as stabKnife, throwKnife, getMeta as getKnifeMeta, getState as getKnifeState } from "./knife.js";
+import { isHolder as isRevolverHolder, equip as equipRevolver, unequip as unequipRevolver, fire as fireRevolver, tick as tickRevolver, isInReload, getAmmo, getMeta as getRevolverMeta, getState as getRevolverApiState } from "./revolver.js";
+import { isHolder as isKnifeHolder, equip as equipKnife, unequip as unequipKnife, stab as stabKnife, throwKnife, getMeta as getKnifeMeta, getState as getKnifeApiState } from "./knife.js";
 
 const RevolverState = Object.freeze({
   IDLE: "IDLE",
@@ -44,7 +44,7 @@ export function getCurrentWeapon(entityId) {
 export function tickRevolverState(entityId, dt) {
   const state = weaponState.get(entityId);
   if (!state) return;
-  const revState = getRevolverState(entityId);
+  const revState = getRevolverApiState(entityId);
   if (!revState) {
     state.revolver = RevolverState.IDLE;
     return;
@@ -74,7 +74,7 @@ export function tickRevolverState(entityId, dt) {
 export function tickKnifeState(entityId, dt) {
   const state = weaponState.get(entityId);
   if (!state) return;
-  const knifeState = getKnifeState(entityId);
+  const knifeState = getKnifeApiState(entityId);
   if (!knifeState) {
     state.knife = KnifeState.IDLE;
     return;

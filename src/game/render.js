@@ -3,7 +3,7 @@
 
 import { muzzleFlash, tracer, knifeTrailPoint, eliminationEffect, fountainSparkle, drawCircle, tickParticles } from "./particles.js";
 import { revolverFire, knifeStab, knifeThrowSound, impactSound, playerHitSound, fountainAmbient, tickSounds } from "./sounds.js";
-import { getActiveProjectiles } from "./projectiles.js";
+import { getActiveProjectiles as projGetActiveProjectiles } from "./projectiles.js";
 
 // ---- block placement (called by map builders / admin build) ----
 export function placeBlock(x, y, z, blockName) {
@@ -107,7 +107,7 @@ export function tickRender(fountainPositions) {
 
 // ---- get active projectiles (for rendering) ----
 export function getActiveProjectiles() {
-  return getActiveProjectiles();
+  return projGetActiveProjectiles();
 }
 
 // ---- clear all (on map change / match end) ----

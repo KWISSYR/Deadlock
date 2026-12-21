@@ -1,4 +1,4 @@
-// index.js — DEADLOCK game mode: main entry point
+// index.js - DEADLOCK game mode: main entry point
 // ONLY callback-assigning file. Flat ES module imports.
 // Init guard, rAF tick scheduler, per-module try/catch dispatch.
 
@@ -63,8 +63,8 @@ import {
   clearPlayer, bulkLoad,
 } from "./storage.js";
 import {
-  getEquipped, setSkin, setEffect, setFullBody,
-  owns, award: awardCosmetic, loadOnJoin, getCatalog,
+  getEquipped, setSkin,
+  owns, award, loadOnJoin, getCatalog,
 } from "./cosmetics.js";
 import {
   setOwner, isOwner, canEdit, initOwners, transferOwnership,
@@ -73,7 +73,7 @@ import {
   loadAdminList, isAdmin, adminBroadcast, setSetting,
 } from "./admin.js";
 import {
-  placeBlock, removeBlock, setCurrentArena, clearArena,
+  placeBlock, removeBlock, adminSetCurrentArena, clearArena,
 } from "./adminBuild.js";
 import {
   forceStartMatch, forceStopMatch, skipVote, forceMap,
@@ -109,7 +109,7 @@ let SRef = typeof S !== "undefined" ? S : null;
 export function init() {
   if (initialized) return;
   if (!SRef) {
-    console.warn("[DEADLOCK] S (server API) not available — waiting for server");
+    console.warn("[DEADLOCK] S (server API) not available - waiting for server");
     return;
   }
   initialized = true;
@@ -197,7 +197,7 @@ function checkPlayerAttacks() {
       handleRevolverAttack(p);
     }
 
-    // knife — stab or throw depending on context
+    // knife - stab or throw depending on context
     if (isKnifeHolder(eid)) {
       handleKnifeAttack(p);
     }
@@ -236,12 +236,12 @@ function handleKnifeAttack(p) {
   }
 }
 
-// ---- look target (where the player is aiming) — placeholder ----
+// ---- look target (where the player is aiming) - placeholder ----
 function getLookTarget(p) {
   return { x: p.x + 2, y: p.y + 2 };
 }
 
-// ---- look direction (normalized) — placeholder ----
+// ---- look direction (normalized) - placeholder ----
 function getLookDirection(p) {
   const dx = 1, dy = 0.5;
   const len = Math.sqrt(dx * dx + dy * dy);
@@ -285,7 +285,7 @@ export function buildMap(name) {
       : meta.mode === "neon" ? "Neon Junction"
       : "Frostline Facility", meta);
     currentMap = name;
-    setCurrentArena(BUILT[BUILT.length - 1] ? BUILT[BUILT.length - 1].id : null);
+    adminSetCurrentArena(BUILT[BUILT.length - 1] ? BUILT[BUILT.length - 1].id : null);
   } catch (e) {
     console.error("[DEADLOCK:buildMap]", e);
   }
