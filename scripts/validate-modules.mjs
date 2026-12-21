@@ -108,16 +108,9 @@ async function main() {
   for (const f of jsFiles) {
     if (f === "index.js") continue;
     const c = await readFile(join(GAME_DIR, f), "utf-8");
-    if (/S\.(on\w+)\s*=/g.test(c)) {
+    if (/\bS\.(on\w+)\s*=/g.test(c)) {
       // extract the callback names assigned
-      const matches = c.matchAll(/S\.(on\w+)\s*=/g);
-      for (const m of matches) {
-        callbackAssignments.push(`${f}: S.${m[1]}`);
-      }
-    }
-    // also check for S.onPlayerChat = pattern
-    if (/S\.on\w+\s*=\s*/.test(c)) {
-      const matches = c.matchAll(/S\.(on\w+)\s*=\s*/g);
+      const matches = c.matchAll(/\bS\.(on\w+)\s*=/g);
       for (const m of matches) {
         callbackAssignments.push(`${f}: S.${m[1]}`);
       }
