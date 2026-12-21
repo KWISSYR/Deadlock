@@ -47,12 +47,11 @@ import {
   voteMessage, queueWarning,
 } from "./hud.js";
 import {
-  muzzleFlash, tracer, impact, knifeTrail,
-  eliminationEffect, drawCircle, cleanupFallback, tickParticles,
+  muzzleFlash, tracer, knifeTrailPoint,
+  tickParticles,
 } from "./particles.js";
 import {
-  play, broadcast, revolverFire, knifeStab, knifeThrowSound,
-  impactSound, playerHitSound, tickSounds,
+  revolverFire, knifeStab, tickSounds,
 } from "./sounds.js";
 import {
   init as initProgression, addXp, addKill, addWin, addDraw,
@@ -217,9 +216,9 @@ function handleRevolverAttack(p) {
   const target = getLookTarget(p);
   const result = fireRevolver(p.entityId, eyeX, eyeY, target.x, target.y, SRef.queue.players);
   if (result.hit) {
-    muzzleFlash(eyeX, eyeY, p.entityId);
+    muzzleFlash(eyeX, eyeY, 0, p.entityId);
     revolverFire(p.entityId);
-    tracer(eyeX, eyeY, result.x || target.x, result.y || target.y, p.entityId);
+    tracer(eyeX, eyeY, 0, result.x || target.x, result.y || target.y, 0, p.entityId);
   }
 }
 
@@ -233,6 +232,7 @@ function handleKnifeAttack(p) {
   const result = stabKnife(p.entityId, eyeX, eyeY, dir.dx, dir.dy, SRef.queue.players);
   if (result.hit) {
     knifeStab(p.entityId);
+    knifeTrailPoint(eyeX, eyeY, 0, p.entityId);
   }
 }
 

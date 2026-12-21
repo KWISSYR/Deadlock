@@ -1,7 +1,7 @@
 // render.js — block-entity placement, Score, event/particle broadcast, in-frame camera validation, OnPlayerChat hook
 // Thin wrapper around the Bloxd.io world API (S.world / S.api).
 
-import { muzzleFlash, tracer, impact, knifeTrail, eliminationEffect, fountainSparkle, drawCircle, tickParticles } from "./particles.js";
+import { muzzleFlash, tracer, knifeTrailPoint, eliminationEffect, fountainSparkle, drawCircle, tickParticles } from "./particles.js";
 import { revolverFire, knifeStab, knifeThrowSound, impactSound, playerHitSound, fountainAmbient, tickSounds } from "./sounds.js";
 import { getActiveProjectiles } from "./projectiles.js";
 
@@ -52,23 +52,35 @@ export function broadcastEvent(message) {
 
 // ---- particle broadcast (uses particles.js) ----
 export function broadcastMuzzleFlash(x, y, z, entityId) {
-  muzzleFlash(x, y, entityId);
+  muzzleFlash(x, y, z, entityId);
 }
 
 export function broadcastTracer(x0, y0, z0, x1, y1, z1, entityId) {
-  tracer(x0, y0, x1, y1, entityId);
+  tracer(x0, y0, z0, x1, y1, z1, entityId);
 }
 
 export function broadcastImpact(x, y, z, entityId) {
-  impact(x, y, entityId);
+  // yellow impact burst at the hit point (playParticleEffect with verified preset)
+  const effect = {
+    presetId: "yellowFirecrackerSmall",
+    pos1: [x, y, z],
+    pos2: [x + 0.2, y + 0.2, z],
+    colorGradients: [{ timeFraction: 0, minColor: [255, 255, 0, 1], maxColor: [255, 200, 0, 1] }],
+    minLifeTime: 0.1, maxLifeTime: 0.3, minSize: 0.25, maxSize: 0.4,
+    manualEmitCount: 5, blendMode: 1,
+  };
+  if (typeof S !== "undefined" && S.api && typeof S.api.playParticleEffect === "function") {
+    try { S.api.playParticleEffect(effect); } catch (e) {}
+  }
 }
 
 export function broadcastKnifeTrail(x, y, z, entityId) {
-  knifeTrail(x, y, entityId);
+  knifeTrailPoint(x, y, z, entityId);
 }
 
 export function broadcastEliminationEffect(x, y, z, entityId) {
-  eliminationEffect(x, y, entityId);
+  // default elimination effect; in production use player's equipped effect from cosmetics
+  eliminationEffect(x, y, z, "sparkBurst", entityId);
 }
 
 // ---- in-frame camera validation ----
