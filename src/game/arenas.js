@@ -1,5 +1,5 @@
 // arenas.js — clickable venue tiles + manager
-import { MAP_META } from "./state.js";
+import { MAP_META } from "./config.js";
 
 const ARENAS = {
   get total() { return this._total; },

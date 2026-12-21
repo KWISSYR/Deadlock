@@ -1,7 +1,7 @@
 // rounds.js — round flow within a match + sudden death shrink zone
 // A match can have multiple rounds; the first to X wins (or most after Y rounds).
 
-import { getMatch, State as MatchState } from "./matches.js";
+import { getMatch } from "./matches.js";
 
 const ROUND_TIME = 60;        // seconds per round
 const ROUNDS_TO_WIN = 2;      // first to 2 round wins

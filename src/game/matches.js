@@ -3,7 +3,7 @@
 
 import { ARENAS } from "./arenas.js";
 import { getQueuePlayers } from "./queues.js";
-import { MAP_META } from "./state.js";
+import { MAP_META } from "./config.js";
 
 const State = Object.freeze({
   REGISTERED: "REGISTERED",

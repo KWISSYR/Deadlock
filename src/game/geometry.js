@@ -323,22 +323,4 @@ export function rotateStructure(blocks, angleDeg, cx, cz) {
   });
 }
 
-export function transformStructure(blocks, origin, angleDeg, mirrorX, mirrorZ) {
-  const rad = angleDeg ? degToRad(angleDeg) : 0;
-  const c = Math.cos(rad),
-    s = Math.sin(rad);
-  return blocks.map(([x, y, z, bn]) => {
-    let nx = x,
-      ny = y,
-      nz = z;
-    // Rotate around origin
-    const dx = nx - origin[0],
-      dz = nz - origin[2];
-    nx = origin[0] + dx * c - dz * s;
-    nz = origin[2] + dx * s + dz * c;
-    // Mirror
-    if (mirrorX) nx = origin[0] + (origin[0] - nx);
-    if (mirrorZ) nz = origin[2] + (origin[2] - nz);
-    return [nx, ny, nz, bn];
-  });
-}
+
