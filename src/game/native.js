@@ -16,7 +16,6 @@ const mockS = {
   onPlayerMove: null,
   onPlayerJump: null,
   onPlayerCrouch: null,
-  onPlayerAttack: null,
 
   // player management
   addPlayer: function (name, x, y) {
